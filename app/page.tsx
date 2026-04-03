@@ -1,12 +1,12 @@
 import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
-import { Services } from "@/components/services"
-import { Team } from "@/components/team"
-import { Gallery } from "@/components/gallery"
-import { Testimonials } from "@/components/testimonials"
+import { Hero } from "@/components/Hero"
+import { Services } from "@/components/Services"
+import { Team } from "@/components/Team"
+import { Gallery } from "@/components/Gallery"
+import { Testimonials } from "@/components/Testimonials"
 import { Location } from "@/components/location"
 import { CTA } from "@/components/cta"
-import { Footer } from "@/components/footer"
+import { Footer } from "@/components/Footer"
 
 export default function HomePage() {
   return (
