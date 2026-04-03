@@ -44,20 +44,27 @@ export default function BookingPage() {
     const selectedService = services.find(s => s.value === formData.service)
     const serviceName = selectedService?.label.split(" - ")[0] || formData.service
     
-    const message = `Hi! I'd like to book an appointment at Noir Barbershop.
-
+    // Format date for display
+    const formattedDate = formData.date 
+      ? new Date(formData.date).toLocaleDateString("en-US", { 
+          weekday: "long", 
+          year: "numeric", 
+          month: "long", 
+          day: "numeric" 
+        })
+      : formData.date
+    
+    const message = `Hello, I would like to book a haircut.
 Name: ${formData.name}
-Phone: ${formData.phone}
 Service: ${serviceName}
-Date: ${formData.date}
-Time: ${formData.time}
+Date: ${formattedDate}
+Time: ${formData.time}`
 
-Thank you!`
-
-    const whatsappNumber = "12125551234"
+    const whatsappNumber = "12125551234" // Replace with actual WhatsApp number
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
     
-    window.open(whatsappUrl, "_blank")
+    // Use location.href for better mobile compatibility (opens WhatsApp app directly)
+    window.location.href = whatsappUrl
   }
 
   const isFormValid = formData.name && formData.phone && formData.service && formData.date && formData.time
