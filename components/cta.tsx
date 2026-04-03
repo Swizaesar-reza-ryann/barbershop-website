@@ -30,28 +30,34 @@ export function CTA() {
   const whatsappUrl = `https://wa.me/${siteConfig.phoneRaw}?text=${whatsappMessage}`
 
   return (
-    <section ref={sectionRef} className="py-24 relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+    <section ref={sectionRef} className="py-32 lg:py-40 relative overflow-hidden">
+      {/* Elegant Background Pattern */}
+      <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-background" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.3em] text-sm mb-4">
+      {/* Decorative Lines */}
+      <div className="absolute top-1/2 left-0 w-1/4 h-px bg-gradient-to-r from-transparent to-primary/20 hidden lg:block" />
+      <div className="absolute top-1/2 right-0 w-1/4 h-px bg-gradient-to-l from-transparent to-primary/20 hidden lg:block" />
+      
+      <div className="container mx-auto px-6 lg:px-8 relative z-10">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs mb-6 font-medium">
             Ready for a Fresh Look?
           </p>
-          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance">
+          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-8 tracking-tight text-balance">
             Book Your Slot Now
           </h2>
-          <p className="animate-on-scroll opacity-0 animation-delay-200 text-xl text-muted-foreground mb-10">
+          <p className="animate-on-scroll opacity-0 animation-delay-200 text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed">
             Skip the wait. Reserve your premium grooming experience via WhatsApp.
           </p>
           <Button
             asChild
             size="lg"
-            className="animate-on-scroll opacity-0 animation-delay-300 text-lg uppercase tracking-wider px-10 py-6 h-auto gap-3"
+            className="animate-on-scroll opacity-0 animation-delay-300 luxury-btn text-base md:text-lg uppercase tracking-[0.2em] px-12 py-8 h-auto gap-4 rounded-full font-medium shadow-xl shadow-primary/20 hover:shadow-2xl hover:shadow-primary/30 transition-all duration-500 animate-glow"
           >
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="h-5 w-5" />
+              <MessageCircle className="h-6 w-6" />
               Book via WhatsApp
             </a>
           </Button>

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react"
 import { Star, Quote } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
 import { siteConfig } from "@/lib/site-config"
 
 export function Testimonials() {
@@ -27,36 +26,39 @@ export function Testimonials() {
   }, [])
 
   return (
-    <section id="testimonials" ref={sectionRef} className="py-24">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.3em] text-sm mb-4">
+    <section id="testimonials" ref={sectionRef} className="py-32 lg:py-40 relative">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+      
+      <div className="container mx-auto px-6 lg:px-8">
+        <div className="text-center mb-20">
+          <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs mb-6 font-medium">
             Client Reviews
           </p>
-          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl font-bold">
+          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
             What They Say
           </h2>
+          <div className="animate-on-scroll opacity-0 animation-delay-200 mt-8 mx-auto w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {siteConfig.testimonials.map((testimonial, index) => (
-            <Card
+            <div
               key={testimonial.name}
-              className={`animate-on-scroll opacity-0 animation-delay-${(index + 1) * 100} bg-card border-border`}
+              className={`animate-on-scroll opacity-0 animation-delay-${(index + 1) * 100} premium-card p-10 border border-border/50 hover:border-primary/30 transition-all duration-500 hover:translate-y-[-4px]`}
             >
-              <CardContent className="p-8">
-                <Quote className="h-10 w-10 text-primary/30 mb-4" />
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  {`"${testimonial.text}"`}
-                </p>
-                <p className="font-semibold">{testimonial.name}</p>
-              </CardContent>
-            </Card>
+              <Quote className="h-12 w-12 text-primary/20 mb-6" />
+              <div className="flex gap-1.5 mb-6">
+                {[...Array(testimonial.rating)].map((_, i) => (
+                  <Star key={i} className="h-5 w-5 fill-primary text-primary" />
+                ))}
+              </div>
+              <p className="text-muted-foreground leading-relaxed mb-8 text-base italic">
+                {`"${testimonial.text}"`}
+              </p>
+              <div className="pt-6 border-t border-border/50">
+                <p className="font-serif text-lg font-semibold">{testimonial.name}</p>
+              </div>
+            </div>
           ))}
         </div>
       </div>

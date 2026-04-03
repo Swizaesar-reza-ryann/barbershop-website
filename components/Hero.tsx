@@ -36,29 +36,46 @@ export function Hero() {
           src={siteConfig.hero.image}
           alt={`${siteConfig.name} interior`}
           fill
-          className="object-cover"
+          className="object-cover scale-105"
           priority
         />
-        <div className="absolute inset-0 bg-background/70" />
+        {/* Layered Gradient Overlays for Premium Feel */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/60 to-background/95" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/40 via-transparent to-background/40" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_var(--background)_100%)] opacity-60" />
       </div>
 
+      {/* Decorative Elements */}
+      <div className="absolute top-1/4 left-10 w-px h-32 bg-gradient-to-b from-transparent via-primary/30 to-transparent hidden lg:block" />
+      <div className="absolute top-1/4 right-10 w-px h-32 bg-gradient-to-b from-transparent via-primary/30 to-transparent hidden lg:block" />
+
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 text-center">
-        <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.3em] text-sm mb-6">
+      <div className="relative z-10 container mx-auto px-6 lg:px-8 text-center">
+        <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs md:text-sm mb-8 font-medium">
           Established {siteConfig.established}
         </p>
-        <h1 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-6 text-balance">
-          {siteConfig.hero.headline}<br />
-          <span className="text-primary">{siteConfig.hero.headlineAccent}</span>
+        <h1 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold mb-8 tracking-tight text-balance leading-none">
+          {siteConfig.hero.headline}
+          <br />
+          <span className="gold-gradient">{siteConfig.hero.headlineAccent}</span>
         </h1>
-        <p className="animate-on-scroll opacity-0 animation-delay-200 text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-10">
+        <p className="animate-on-scroll opacity-0 animation-delay-200 text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed font-light">
           {siteConfig.hero.subtitle}
         </p>
-        <div className="animate-on-scroll opacity-0 animation-delay-300 flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild size="lg" className="text-lg uppercase tracking-wider px-8">
+        <div className="animate-on-scroll opacity-0 animation-delay-300 flex flex-col sm:flex-row gap-5 justify-center">
+          <Button 
+            asChild 
+            size="lg" 
+            className="luxury-btn text-base md:text-lg uppercase tracking-[0.2em] px-10 py-7 h-auto rounded-full font-medium shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all duration-500"
+          >
             <Link href="/booking">Book Appointment</Link>
           </Button>
-          <Button asChild variant="outline" size="lg" className="text-lg uppercase tracking-wider px-8 border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+          <Button 
+            asChild 
+            variant="outline" 
+            size="lg" 
+            className="luxury-btn text-base md:text-lg uppercase tracking-[0.2em] px-10 py-7 h-auto rounded-full border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-500"
+          >
             <a href="#services">Our Services</a>
           </Button>
         </div>
@@ -67,10 +84,13 @@ export function Hero() {
       {/* Scroll Indicator */}
       <a
         href="#services"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition-colors animate-bounce"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition-all duration-500 group"
         aria-label="Scroll to services"
       >
-        <ChevronDown className="h-8 w-8" />
+        <div className="flex flex-col items-center gap-3">
+          <span className="text-xs uppercase tracking-[0.3em] opacity-60 group-hover:opacity-100 transition-opacity">Explore</span>
+          <ChevronDown className="h-6 w-6 animate-bounce" />
+        </div>
       </a>
     </section>
   )

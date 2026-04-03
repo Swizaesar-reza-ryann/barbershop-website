@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react"
 import { Scissors, Sparkles, Palette, Baby } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
 import { siteConfig } from "@/lib/site-config"
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -33,38 +32,42 @@ export function Services() {
     return () => observer.disconnect()
   }, [])
 
-  // Only show first 4 services for the home page grid
   const displayServices = siteConfig.services.slice(0, 4)
 
   return (
-    <section id="services" ref={sectionRef} className="py-24 bg-secondary/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.3em] text-sm mb-4">
+    <section id="services" ref={sectionRef} className="py-32 lg:py-40 relative overflow-hidden">
+      {/* Subtle Background Pattern */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/20 to-background" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+      
+      <div className="container mx-auto px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-20">
+          <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs mb-6 font-medium">
             What We Offer
           </p>
-          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl font-bold">
+          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
             Our Services
           </h2>
+          <div className="animate-on-scroll opacity-0 animation-delay-200 mt-8 mx-auto w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {displayServices.map((service, index) => {
             const Icon = iconMap[service.icon] || Scissors
             return (
-              <Card
+              <div
                 key={service.id}
-                className={`animate-on-scroll opacity-0 animation-delay-${(index + 1) * 100} bg-card border-border hover:border-primary transition-all duration-300 group`}
+                className={`animate-on-scroll opacity-0 animation-delay-${(index + 1) * 100} premium-card p-10 text-center group hover:translate-y-[-8px] transition-all duration-500 border border-border/50 hover:border-primary/30`}
               >
-                <CardContent className="p-8 text-center">
-                  <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                    <Icon className="h-8 w-8 text-primary" />
-                  </div>
-                  <h3 className="font-serif text-2xl font-semibold mb-3">{service.title}</h3>
-                  <p className="text-muted-foreground mb-4 leading-relaxed">{service.description}</p>
-                  <p className="text-3xl font-bold text-primary">{service.price}</p>
-                </CardContent>
-              </Card>
+                <div className="mb-8 inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 group-hover:from-primary/30 group-hover:to-primary/10 transition-all duration-500 shadow-lg shadow-primary/5">
+                  <Icon className="h-9 w-9 text-primary" />
+                </div>
+                <h3 className="font-serif text-2xl font-semibold mb-4 tracking-tight">{service.title}</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed text-sm">{service.description}</p>
+                <div className="pt-6 border-t border-border/50">
+                  <p className="text-3xl font-bold gold-gradient">{service.price}</p>
+                </div>
+              </div>
             )
           })}
         </div>

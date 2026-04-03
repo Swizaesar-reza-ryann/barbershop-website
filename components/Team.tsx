@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react"
 import Image from "next/image"
-import { Card, CardContent } from "@/components/ui/card"
 import { Instagram } from "lucide-react"
 import { siteConfig } from "@/lib/site-config"
 
@@ -28,46 +27,55 @@ export function Team() {
   }, [])
 
   return (
-    <section id="team" ref={sectionRef} className="py-24">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.3em] text-sm mb-4">
+    <section id="team" ref={sectionRef} className="py-32 lg:py-40 relative">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+      
+      <div className="container mx-auto px-6 lg:px-8">
+        <div className="text-center mb-20">
+          <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs mb-6 font-medium">
             Meet The Artists
           </p>
-          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl font-bold">
+          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
             Our Team
           </h2>
+          <div className="animate-on-scroll opacity-0 animation-delay-200 mt-8 mx-auto w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
           {siteConfig.team.map((barber, index) => (
-            <Card
+            <div
               key={barber.name}
-              className={`animate-on-scroll opacity-0 animation-delay-${(index + 1) * 100} bg-card border-border overflow-hidden group`}
+              className={`animate-on-scroll opacity-0 animation-delay-${(index + 1) * 100} group`}
             >
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <Image
-                  src={barber.image}
-                  alt={barber.name}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <a
-                  href={barber.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute bottom-4 right-4 p-3 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0"
-                  aria-label={`${barber.name}'s Instagram`}
-                >
-                  <Instagram className="h-5 w-5 text-primary-foreground" />
-                </a>
+              <div className="premium-card overflow-hidden border border-border/50 hover:border-primary/30 transition-all duration-500">
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <Image
+                    src={barber.image}
+                    alt={barber.name}
+                    fill
+                    className="object-cover transition-all duration-700 group-hover:scale-110"
+                  />
+                  {/* Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  
+                  {/* Instagram Link */}
+                  <a
+                    href={barber.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute bottom-6 right-6 p-4 bg-primary/90 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 hover:bg-primary shadow-lg"
+                    aria-label={`${barber.name}'s Instagram`}
+                  >
+                    <Instagram className="h-5 w-5 text-primary-foreground" />
+                  </a>
+                </div>
+                <div className="p-8 text-center">
+                  <h3 className="font-serif text-2xl font-semibold mb-2 tracking-tight">{barber.name}</h3>
+                  <p className="text-primary text-sm uppercase tracking-[0.2em] font-medium">{barber.specialty}</p>
+                </div>
               </div>
-              <CardContent className="p-6 text-center">
-                <h3 className="font-serif text-xl font-semibold mb-1">{barber.name}</h3>
-                <p className="text-primary text-sm uppercase tracking-wider">{barber.specialty}</p>
-              </CardContent>
-            </Card>
+            </div>
           ))}
         </div>
       </div>

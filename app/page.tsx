@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer"
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="overflow-hidden">
       <Header />
       <Hero />
       <Services />
