@@ -3,24 +3,7 @@
 import { useEffect, useRef } from "react"
 import { Star, Quote } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
-
-const testimonials = [
-  {
-    name: "Michael Thompson",
-    text: "Best barbershop in the city. Marcus always knows exactly what I want and the atmosphere is incredible. Been coming here for 3 years.",
-    rating: 5,
-  },
-  {
-    name: "Robert Kim",
-    text: "Finally found a place that can handle my beard properly. The hot towel treatment is a game changer. Highly recommend!",
-    rating: 5,
-  },
-  {
-    name: "Daniel Martinez",
-    text: "The attention to detail here is unmatched. Every cut is precise and the team really cares about their craft. Worth every penny.",
-    rating: 5,
-  },
-]
+import { siteConfig } from "@/lib/site-config"
 
 export function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -56,7 +39,7 @@ export function Testimonials() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {testimonials.map((testimonial, index) => (
+          {siteConfig.testimonials.map((testimonial, index) => (
             <Card
               key={testimonial.name}
               className={`animate-on-scroll opacity-0 animation-delay-${(index + 1) * 100} bg-card border-border`}

@@ -3,15 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { X } from "lucide-react"
-
-const galleryImages = [
-  { src: "/images/gallery-1.jpg", alt: "Modern fade haircut" },
-  { src: "/images/gallery-2.jpg", alt: "Beard grooming" },
-  { src: "/images/gallery-3.jpg", alt: "Classic pompadour" },
-  { src: "/images/gallery-4.jpg", alt: "Textured crop" },
-  { src: "/images/gallery-5.jpg", alt: "Barber at work" },
-  { src: "/images/gallery-6.jpg", alt: "Hot towel treatment" },
-]
+import { siteConfig } from "@/lib/site-config"
 
 export function Gallery() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -49,7 +41,7 @@ export function Gallery() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {galleryImages.map((image, index) => (
+            {siteConfig.gallery.map((image, index) => (
               <button
                 key={image.src}
                 onClick={() => setSelectedImage(image.src)}

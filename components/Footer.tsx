@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Scissors, Instagram, Facebook, Twitter } from "lucide-react"
+import { siteConfig } from "@/lib/site-config"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -12,10 +13,10 @@ export function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Scissors className="h-8 w-8 text-primary" />
-              <span className="font-serif text-2xl font-bold tracking-tight">NOIR</span>
+              <span className="font-serif text-2xl font-bold tracking-tight">{siteConfig.name}</span>
             </Link>
             <p className="text-muted-foreground leading-relaxed">
-              Premium grooming experience since 2018. Where precision meets style.
+              {siteConfig.tagline} since {siteConfig.established}. {siteConfig.description}.
             </p>
           </div>
 
@@ -42,16 +43,16 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-lg mb-4">Contact</h3>
             <div className="text-muted-foreground space-y-2">
-              <p>123 Main Street, Suite 100</p>
-              <p>New York, NY 10001</p>
+              <p>{siteConfig.address.street}</p>
+              <p>{siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.zip}</p>
               <p>
-                <a href="tel:+12125551234" className="hover:text-primary transition-colors">
-                  (212) 555-1234
+                <a href={`tel:+${siteConfig.phoneRaw}`} className="hover:text-primary transition-colors">
+                  {siteConfig.phone}
                 </a>
               </p>
               <p>
-                <a href="mailto:info@noirbarbershop.com" className="hover:text-primary transition-colors">
-                  info@noirbarbershop.com
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-primary transition-colors">
+                  {siteConfig.email}
                 </a>
               </p>
             </div>
@@ -62,21 +63,27 @@ export function Footer() {
             <h3 className="font-semibold text-lg mb-4">Follow Us</h3>
             <div className="flex gap-4">
               <a
-                href="#"
+                href={siteConfig.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href={siteConfig.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href={siteConfig.social.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-colors"
                 aria-label="Twitter"
               >
@@ -88,7 +95,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
-            {currentYear} Noir Barbershop. All rights reserved.
+            {currentYear} {siteConfig.name}. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm">
             <a href="#" className="text-muted-foreground hover:text-primary transition-colors">

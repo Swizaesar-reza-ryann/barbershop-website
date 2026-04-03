@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { MessageCircle } from "lucide-react"
+import { siteConfig } from "@/lib/site-config"
 
 export function CTA() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -25,9 +26,8 @@ export function CTA() {
     return () => observer.disconnect()
   }, [])
 
-  const whatsappNumber = "12125551234"
-  const whatsappMessage = encodeURIComponent("Hi! I'd like to book an appointment at Noir Barbershop.")
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
+  const whatsappMessage = encodeURIComponent(`Hi! I'd like to book an appointment at ${siteConfig.name}.`)
+  const whatsappUrl = `https://wa.me/${siteConfig.phoneRaw}?text=${whatsappMessage}`
 
   return (
     <section ref={sectionRef} className="py-24 relative overflow-hidden">

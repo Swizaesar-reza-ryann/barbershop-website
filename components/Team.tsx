@@ -4,27 +4,7 @@ import { useEffect, useRef } from "react"
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Instagram } from "lucide-react"
-
-const barbers = [
-  {
-    name: "Marcus Cole",
-    specialty: "Master Barber & Founder",
-    image: "/images/barber-1.jpg",
-    instagram: "#",
-  },
-  {
-    name: "James Rivera",
-    specialty: "Fade Specialist",
-    image: "/images/barber-2.jpg",
-    instagram: "#",
-  },
-  {
-    name: "David Chen",
-    specialty: "Beard Expert",
-    image: "/images/barber-3.jpg",
-    instagram: "#",
-  },
-]
+import { siteConfig } from "@/lib/site-config"
 
 export function Team() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -60,7 +40,7 @@ export function Team() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {barbers.map((barber, index) => (
+          {siteConfig.team.map((barber, index) => (
             <Card
               key={barber.name}
               className={`animate-on-scroll opacity-0 animation-delay-${(index + 1) * 100} bg-card border-border overflow-hidden group`}
@@ -75,6 +55,8 @@ export function Team() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <a
                   href={barber.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="absolute bottom-4 right-4 p-3 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0"
                   aria-label={`${barber.name}'s Instagram`}
                 >

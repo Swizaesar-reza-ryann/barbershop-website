@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ChevronDown } from "lucide-react"
+import { siteConfig } from "@/lib/site-config"
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null)
@@ -32,8 +33,8 @@ export function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/hero-barbershop.jpg"
-          alt="Premium barbershop interior"
+          src={siteConfig.hero.image}
+          alt={`${siteConfig.name} interior`}
           fill
           className="object-cover"
           priority
@@ -44,14 +45,14 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center">
         <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.3em] text-sm mb-6">
-          Established 2018
+          Established {siteConfig.established}
         </p>
         <h1 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-6 text-balance">
-          Premium Grooming<br />
-          <span className="text-primary">Experience</span>
+          {siteConfig.hero.headline}<br />
+          <span className="text-primary">{siteConfig.hero.headlineAccent}</span>
         </h1>
         <p className="animate-on-scroll opacity-0 animation-delay-200 text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-10">
-          Precision cuts, classic style
+          {siteConfig.hero.subtitle}
         </p>
         <div className="animate-on-scroll opacity-0 animation-delay-300 flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild size="lg" className="text-lg uppercase tracking-wider px-8">

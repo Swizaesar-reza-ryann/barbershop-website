@@ -12,27 +12,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { siteConfig } from "@/lib/site-config"
 
-const services = [
-  { value: "haircut", label: "Haircut - $35", price: 35 },
-  { value: "beard-trim", label: "Beard Trim - $25", price: 25 },
-  { value: "hair-coloring", label: "Hair Coloring - $60+", price: 60 },
-  { value: "kids-cut", label: "Kids Cut - $20", price: 20 },
-  { value: "haircut-beard", label: "Haircut + Beard Trim - $55", price: 55 },
-]
-
-const timeSlots = [
-  "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
-  "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
-  "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM", "5:00 PM", "5:30 PM",
-  "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM",
-]
-
-interface BookingFormProps {
-  whatsappNumber?: string
-}
-
-export function BookingForm({ whatsappNumber = "12125551234" }: BookingFormProps) {
+export function BookingForm() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -44,8 +26,8 @@ export function BookingForm({ whatsappNumber = "12125551234" }: BookingFormProps
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     
-    const selectedService = services.find(s => s.value === formData.service)
-    const serviceName = selectedService?.label.split(" - ")[0] || formData.service
+    const selectedService = siteConfig.services.find(s => s.id === formData.service)
+    const serviceName = selectedService?.title || formData.service
     
     // Format date for display
     const formattedDate = formData.date 
@@ -63,7 +45,7 @@ Service: ${serviceName}
 Date: ${formattedDate}
 Time: ${formData.time}`
 
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+    const whatsappUrl = `https://wa.me/${siteConfig.phoneRaw}?text=${encodeURIComponent(message)}`
     
     // Use location.href for better mobile compatibility (opens WhatsApp app directly)
     window.location.href = whatsappUrl
@@ -124,9 +106,9 @@ Time: ${formData.time}`
             <SelectValue placeholder="Choose a service" />
           </SelectTrigger>
           <SelectContent>
-            {services.map((service) => (
-              <SelectItem key={service.value} value={service.value}>
-                {service.label}
+            {siteConfig.services.map((service) => (
+              <SelectItem key={service.id} value={service.id}>
+                {service.title} - {service.price}
               </SelectItem>
             ))}
           </SelectContent>
@@ -164,7 +146,7 @@ Time: ${formData.time}`
             <SelectValue placeholder="Choose a time slot" />
           </SelectTrigger>
           <SelectContent>
-            {timeSlots.map((time) => (
+            {siteConfig.timeSlots.map((time) => (
               <SelectItem key={time} value={time}>
                 {time}
               </SelectItem>

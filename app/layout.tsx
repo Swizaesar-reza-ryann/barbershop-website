@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { siteConfig } from '@/lib/site-config'
 import './globals.css'
 
 const inter = Inter({ 
@@ -14,9 +15,9 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Noir Barbershop | Premium Grooming Experience',
-  description: 'Experience precision cuts and classic style at Noir Barbershop. Premium grooming services including haircuts, beard trims, and hair coloring.',
-  keywords: ['barbershop', 'haircut', 'grooming', 'beard trim', 'men\'s haircut', 'premium barbershop'],
+  title: `${siteConfig.name} | ${siteConfig.tagline}`,
+  description: `Experience ${siteConfig.tagline.toLowerCase()} at ${siteConfig.name}. Premium grooming services including haircuts, beard trims, and hair coloring in ${siteConfig.address.city}.`,
+  keywords: ['barbershop', 'haircut', 'grooming', 'beard trim', 'men\'s haircut', 'premium barbershop', siteConfig.address.city],
 }
 
 export const viewport: Viewport = {

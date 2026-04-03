@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { MapPin, Clock, Phone } from "lucide-react"
+import { siteConfig } from "@/lib/site-config"
 
 export function Location() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -40,14 +41,14 @@ export function Location() {
           {/* Map */}
           <div className="animate-on-scroll opacity-0 animation-delay-200 relative aspect-video lg:aspect-auto lg:h-full min-h-[300px] rounded-lg overflow-hidden">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878428698!3d40.74076794379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sGoogle%20NYC!5e0!3m2!1sen!2sus!4v1635181234567!5m2!1sen!2sus"
+              src={siteConfig.address.mapEmbed}
               width="100%"
               height="100%"
               style={{ border: 0, filter: "grayscale(100%) invert(92%) contrast(83%)" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Noir Barbershop Location"
+              title={`${siteConfig.name} Location`}
             />
           </div>
 
@@ -61,8 +62,8 @@ export function Location() {
                 <div>
                   <h3 className="font-semibold text-lg mb-1">Address</h3>
                   <p className="text-muted-foreground">
-                    123 Main Street, Suite 100<br />
-                    New York, NY 10001
+                    {siteConfig.address.street}<br />
+                    {siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.zip}
                   </p>
                 </div>
               </div>
@@ -74,9 +75,9 @@ export function Location() {
                 <div>
                   <h3 className="font-semibold text-lg mb-1">Hours</h3>
                   <div className="text-muted-foreground space-y-1">
-                    <p>Monday - Friday: 9:00 AM - 8:00 PM</p>
-                    <p>Saturday: 9:00 AM - 6:00 PM</p>
-                    <p>Sunday: 10:00 AM - 5:00 PM</p>
+                    {siteConfig.hours.map((schedule) => (
+                      <p key={schedule.days}>{schedule.days}: {schedule.time}</p>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -88,8 +89,8 @@ export function Location() {
                 <div>
                   <h3 className="font-semibold text-lg mb-1">Contact</h3>
                   <p className="text-muted-foreground">
-                    <a href="tel:+12125551234" className="hover:text-primary transition-colors">
-                      (212) 555-1234
+                    <a href={`tel:+${siteConfig.phoneRaw}`} className="hover:text-primary transition-colors">
+                      {siteConfig.phone}
                     </a>
                   </p>
                 </div>

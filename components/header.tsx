@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Menu, X, Scissors } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { siteConfig } from "@/lib/site-config"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -35,7 +36,7 @@ export function Header() {
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-2 group">
             <Scissors className="h-8 w-8 text-primary transition-transform group-hover:rotate-45" />
-            <span className="font-serif text-2xl font-bold tracking-tight">NOIR</span>
+            <span className="font-serif text-2xl font-bold tracking-tight">{siteConfig.name}</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
