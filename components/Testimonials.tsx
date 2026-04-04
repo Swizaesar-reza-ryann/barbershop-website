@@ -1,41 +1,43 @@
-"use client"
+'use client';
 
-import { useEffect, useRef } from "react"
-import { Star, Quote } from "lucide-react"
-import { siteConfig } from "@/lib/site-config"
+import { useEffect, useRef } from 'react';
+import { Star, Quote } from 'lucide-react';
+import { siteConfig } from '@/lib/site-config';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("animate-fade-in-up")
+            entry.target.classList.add('animate-fade-in-up');
           }
-        })
+        });
       },
       { threshold: 0.1 }
-    )
+    );
 
-    const elements = sectionRef.current?.querySelectorAll(".animate-on-scroll")
-    elements?.forEach((el) => observer.observe(el))
+    const elements = sectionRef.current?.querySelectorAll('.animate-on-scroll');
+    elements?.forEach(el => observer.observe(el));
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="testimonials" ref={sectionRef} className="py-32 lg:py-40 relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-      
+
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-20">
           <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs mb-6 font-medium">
-            Client Reviews
+            {t('testimonials.subtitle')}
           </p>
           <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-            What They Say
+            {t('testimonials.title')}
           </h2>
           <div className="animate-on-scroll opacity-0 animation-delay-200 mt-8 mx-auto w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
         </div>
@@ -63,5 +65,5 @@ export function Testimonials() {
         </div>
       </div>
     </section>
-  )
+  );
 }

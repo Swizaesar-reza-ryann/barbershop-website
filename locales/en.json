@@ -1,0 +1,133 @@
+{
+  "navbar": {
+    "home": "Home",
+    "services": "Services",
+    "booking": "Booking",
+    "contact": "Contact",
+    "ourTeam": "Our Team",
+    "gallery": "Gallery",
+    "reviews": "Reviews",
+    "location": "Location"
+  },
+  "hero": {
+    "established": "Established",
+    "title": "Professional Haircuts",
+    "subtitle": "Look Confident",
+    "description": "Look confident with a neat cut from experienced barbers",
+    "cta": "Book Now",
+    "services": "Our Services"
+  },
+  "services": {
+    "subtitle": "What We Offer",
+    "title": "Our Services",
+    "haircut": {
+      "name": "Haircut",
+      "description": "Classic and modern haircuts with precision"
+    },
+    "beardTrim": {
+      "name": "Beard Trim",
+      "description": "Neat beard care and trimming"
+    },
+    "styling": {
+      "name": "Hair Styling",
+      "description": "Hair styling with premium products"
+    },
+    "kidsCut": {
+      "name": "Kids Cut",
+      "description": "Gentle, patient service for our youngest clients. Fun experience guaranteed."
+    },
+    "haircutBeard": {
+      "name": "Haircut + Beard Trim",
+      "description": "Complete grooming package with precision haircut and expert beard styling."
+    }
+  },
+  "booking": {
+    "title": "Book Appointment",
+    "subtitle": "Schedule Your Visit",
+    "description": "Fill out the form below and we'll confirm your booking via WhatsApp.",
+    "backToHome": "Back to Home",
+    "preferToCall": "Prefer to call? Reach us at",
+    "name": "Name",
+    "namePlaceholder": "Enter your name",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Enter your phone number",
+    "date": "Date",
+    "datePlaceholder": "Select a date",
+    "dateNote": "Bookings available for today up to 3 months ahead",
+    "time": "Time",
+    "selectTime": "Select a time slot",
+    "selectTimeSlot": "Please select a time slot to continue",
+    "invalidTimeSlot": "Selected time slot is not valid",
+    "invalidName": "Please enter a valid name (at least 2 characters)",
+    "invalidPhone": "Please enter a valid phone number (at least 10 digits)",
+    "selectDate": "Please select a date",
+    "service": "Service",
+    "selectService": "Select a service",
+    "notes": "Notes",
+    "notesPlaceholder": "Additional notes (optional)",
+    "submit": "Book Now",
+    "redirectNote": "You'll be redirected to WhatsApp to confirm your booking.",
+    "success": "Appointment booked successfully!",
+    "error": "An error occurred. Please try again.",
+    "whatsappMessage": "Hello, I would like to book a haircut.",
+    "nameLabel": "Name",
+    "serviceLabel": "Service",
+    "dateLabel": "Date",
+    "timeLabel": "Time"
+  },
+  "team": {
+    "subtitle": "Meet The Artists",
+    "title": "Our Team"
+  },
+  "testimonials": {
+    "subtitle": "Client Reviews",
+    "title": "What They Say"
+  },
+  "gallery": {
+    "subtitle": "Our Work",
+    "title": "Gallery",
+    "view": "View"
+  },
+  "cta": {
+    "subtitle": "Ready for a Fresh Look?",
+    "title": "Book Your Slot Now",
+    "description": "Skip the wait. Reserve your premium grooming experience via WhatsApp.",
+    "bookNow": "Book via WhatsApp",
+    "whatsappMessage": "Hi! I'd like to book an appointment at"
+  },
+  "location": {
+    "subtitle": "Visit Us",
+    "title": "Our Location",
+    "address": "Address",
+    "hours": "Hours",
+    "contact": "Contact"
+  },
+  "hours": {
+    "mondayFriday": "Monday - Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  },
+  "footer": {
+    "copyright": "© 2024 Barbershop. All rights reserved.",
+    "quickLinks": {
+      "title": "Quick Links",
+      "services": "Services",
+      "ourTeam": "Our Team",
+      "gallery": "Gallery",
+      "reviews": "Reviews",
+      "location": "Location",
+      "bookNow": "Book Now"
+    },
+    "hours": {
+      "title": "Hours"
+    },
+    "contact": {
+      "title": "Contact",
+      "address": "123 Example St, Jakarta",
+      "phone": "+62 812-3456-7890",
+      "email": "info@barbershop.com"
+    },
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
+  }
+}

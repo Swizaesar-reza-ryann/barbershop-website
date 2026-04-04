@@ -1,42 +1,44 @@
-"use client"
+'use client';
 
-import { useEffect, useRef } from "react"
-import Image from "next/image"
-import { Instagram } from "lucide-react"
-import { siteConfig } from "@/lib/site-config"
+import { useEffect, useRef } from 'react';
+import Image from 'next/image';
+import { Instagram } from 'lucide-react';
+import { siteConfig } from '@/lib/site-config';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function Team() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("animate-fade-in-up")
+            entry.target.classList.add('animate-fade-in-up');
           }
-        })
+        });
       },
       { threshold: 0.1 }
-    )
+    );
 
-    const elements = sectionRef.current?.querySelectorAll(".animate-on-scroll")
-    elements?.forEach((el) => observer.observe(el))
+    const elements = sectionRef.current?.querySelectorAll('.animate-on-scroll');
+    elements?.forEach(el => observer.observe(el));
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="team" ref={sectionRef} className="py-32 lg:py-40 relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-      
+
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-20">
           <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs mb-6 font-medium">
-            Meet The Artists
+            {t('team.subtitle')}
           </p>
           <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-            Our Team
+            {t('team.title')}
           </h2>
           <div className="animate-on-scroll opacity-0 animation-delay-200 mt-8 mx-auto w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
         </div>
@@ -58,7 +60,7 @@ export function Team() {
                   {/* Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-60" />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  
+
                   {/* Instagram Link */}
                   <a
                     href={barber.instagram}
@@ -71,8 +73,12 @@ export function Team() {
                   </a>
                 </div>
                 <div className="p-8 text-center">
-                  <h3 className="font-serif text-2xl font-semibold mb-2 tracking-tight">{barber.name}</h3>
-                  <p className="text-primary text-sm uppercase tracking-[0.2em] font-medium">{barber.specialty}</p>
+                  <h3 className="font-serif text-2xl font-semibold mb-2 tracking-tight">
+                    {barber.name}
+                  </h3>
+                  <p className="text-primary text-sm uppercase tracking-[0.2em] font-medium">
+                    {barber.specialty}
+                  </p>
                 </div>
               </div>
             </div>
@@ -80,5 +86,5 @@ export function Team() {
         </div>
       </div>
     </section>
-  )
+  );
 }

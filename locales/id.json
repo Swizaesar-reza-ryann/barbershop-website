@@ -1,0 +1,133 @@
+{
+  "navbar": {
+    "home": "Beranda",
+    "services": "Layanan",
+    "booking": "Pesan",
+    "contact": "Kontak",
+    "ourTeam": "Tim Kami",
+    "gallery": "Galeri",
+    "reviews": "Ulasan",
+    "location": "Lokasi"
+  },
+  "hero": {
+    "established": "Berdiri sejak",
+    "title": "Pangkas Rapi Profesional",
+    "subtitle": "Tampil Percaya Diri",
+    "description": "Tampil percaya diri dengan potongan rapi dari tukang pangkas berpengalaman",
+    "cta": "Pesan Sekarang",
+    "services": "Layanan Kami"
+  },
+  "services": {
+    "subtitle": "Apa yang Kami Tawarkan",
+    "title": "Layanan Kami",
+    "haircut": {
+      "name": "Pangkas Rambut",
+      "description": "Potongan rambut klasik dan modern dengan presisi"
+    },
+    "beardTrim": {
+      "name": "Potong Jenggot",
+      "description": "Perawatan dan pemangkasan jenggot yang rapi"
+    },
+    "styling": {
+      "name": "Styling Rambut",
+      "description": "Penataan rambut dengan produk premium"
+    },
+    "kidsCut": {
+      "name": "Potongan Rambut Anak",
+      "description": "Layanan lembut dan sabar untuk klien termuda kami. Pengalaman yang menyenangkan dijamin."
+    },
+    "haircutBeard": {
+      "name": "Pangkas Rambut + Jenggot",
+      "description": "Paket perawatan lengkap dengan potongan rambut presisi dan styling jenggot ahli."
+    }
+  },
+  "booking": {
+    "title": "Pesan Janji Temu",
+    "subtitle": "Jadwalkan Kunjungan Anda",
+    "description": "Isi formulir di bawah ini dan kami akan mengkonfirmasi pemesanan Anda melalui WhatsApp.",
+    "backToHome": "Kembali ke Beranda",
+    "preferToCall": "Lebih suka menelepon? Hubungi kami di",
+    "name": "Nama",
+    "namePlaceholder": "Masukkan nama Anda",
+    "phone": "Nomor Telepon",
+    "phonePlaceholder": "Masukkan nomor telepon",
+    "date": "Tanggal",
+    "datePlaceholder": "Pilih tanggal",
+    "dateNote": "Pemesanan tersedia untuk hari ini hingga 3 bulan ke depan",
+    "time": "Waktu",
+    "selectTime": "Pilih waktu",
+    "selectTimeSlot": "Silakan pilih slot waktu untuk melanjutkan",
+    "invalidTimeSlot": "Slot waktu yang dipilih tidak valid",
+    "invalidName": "Silakan masukkan nama yang valid (minimal 2 karakter)",
+    "invalidPhone": "Silakan masukkan nomor telepon yang valid (minimal 10 digit)",
+    "selectDate": "Silakan pilih tanggal",
+    "service": "Layanan",
+    "selectService": "Pilih layanan",
+    "notes": "Catatan",
+    "notesPlaceholder": "Catatan tambahan (opsional)",
+    "submit": "Pesan Sekarang",
+    "redirectNote": "Anda akan diarahkan ke WhatsApp untuk mengkonfirmasi pemesanan Anda.",
+    "success": "Janji temu berhasil dibuat!",
+    "error": "Terjadi kesalahan. Silakan coba lagi.",
+    "whatsappMessage": "Halo, saya ingin memesan potongan rambut.",
+    "nameLabel": "Nama",
+    "serviceLabel": "Layanan",
+    "dateLabel": "Tanggal",
+    "timeLabel": "Waktu"
+  },
+  "team": {
+    "subtitle": "Temui Seniman Ahli",
+    "title": "Tim Kami"
+  },
+  "testimonials": {
+    "subtitle": "Ulasan Klien",
+    "title": "Apa Mereka Katakan"
+  },
+  "gallery": {
+    "subtitle": "Karya Kami",
+    "title": "Galeri",
+    "view": "Lihat"
+  },
+  "cta": {
+    "subtitle": "Siap Tampilan Segar?",
+    "title": "Pesan Slot Anda Sekarang",
+    "description": "Lewati antrean. Pesan pengalaman perawatan premium melalui WhatsApp.",
+    "bookNow": "Pesan via WhatsApp",
+    "whatsappMessage": "Halo! Saya ingin membuat janji temu di"
+  },
+  "location": {
+    "subtitle": "Kunjungi Kami",
+    "title": "Lokasi Kami",
+    "address": "Alamat",
+    "hours": "Jam",
+    "contact": "Kontak"
+  },
+  "hours": {
+    "mondayFriday": "Senin - Jumat",
+    "saturday": "Sabtu",
+    "sunday": "Minggu"
+  },
+  "footer": {
+    "copyright": "© 2024 Barbershop. Semua hak dilindungi.",
+    "quickLinks": {
+      "title": "Tautan Cepat",
+      "services": "Layanan",
+      "ourTeam": "Tim Kami",
+      "gallery": "Galeri",
+      "reviews": "Ulasan",
+      "location": "Lokasi",
+      "bookNow": "Pesan Sekarang"
+    },
+    "hours": {
+      "title": "Jam Operasional"
+    },
+    "contact": {
+      "title": "Kontak",
+      "address": "Jl. Contoh No. 123, Jakarta",
+      "phone": "+62 812-3456-7890",
+      "email": "info@barbershop.com"
+    },
+    "privacyPolicy": "Kebijakan Privasi",
+    "termsOfService": "Syarat dan Ketentuan"
+  }
+}
