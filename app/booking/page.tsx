@@ -1,6 +1,6 @@
-import Link from "next/link"
-import { Scissors, ArrowLeft } from "lucide-react"
-import { BookingForm } from "@/components/BookingForm"
+import Link from 'next/link';
+import { Scissors, ArrowLeft } from 'lucide-react';
+import { BookingForm } from '@/components/BookingForm';
 
 export default function BookingPage() {
   return (
@@ -31,30 +31,26 @@ export default function BookingPage() {
             <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">
               Schedule Your Visit
             </p>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
-              Book Appointment
-            </h1>
+            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Book Appointment</h1>
             <p className="text-muted-foreground">
               Fill out the form below and we&apos;ll confirm your booking via WhatsApp.
             </p>
           </div>
 
-          <BookingForm whatsappNumber="12125551234" />
+          <BookingForm />
 
           {/* Contact Info */}
           <div className="mt-16 pt-8 border-t border-border text-center">
-            <p className="text-muted-foreground mb-2">
-              Prefer to call? Reach us at
-            </p>
+            <p className="text-muted-foreground mb-2">Prefer to call? Reach us at</p>
             <a
-              href="tel:+12125551234"
+              href="tel:+6282258526357"
               className="text-xl font-semibold text-primary hover:underline"
             >
-              (212) 555-1234
+              (+62) 82258526357
             </a>
           </div>
         </div>
       </main>
     </div>
-  )
+  );
 }
