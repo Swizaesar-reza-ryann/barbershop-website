@@ -1,31 +1,33 @@
-"use client"
+'use client';
 
-import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
-import { X } from "lucide-react"
-import { siteConfig } from "@/lib/site-config"
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { X } from 'lucide-react';
+import { siteConfig } from '@/lib/site-config';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function Gallery() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const [selectedImage, setSelectedImage] = useState<string | null>(null)
+  const sectionRef = useRef<HTMLElement>(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("animate-fade-in-up")
+            entry.target.classList.add('animate-fade-in-up');
           }
-        })
+        });
       },
       { threshold: 0.1 }
-    )
+    );
 
-    const elements = sectionRef.current?.querySelectorAll(".animate-on-scroll")
-    elements?.forEach((el) => observer.observe(el))
+    const elements = sectionRef.current?.querySelectorAll('.animate-on-scroll');
+    elements?.forEach(el => observer.observe(el));
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -33,14 +35,14 @@ export function Gallery() {
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/20 to-background" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-        
+
         <div className="container mx-auto px-6 lg:px-8 relative z-10">
           <div className="text-center mb-20">
             <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs mb-6 font-medium">
-              Our Work
+              {t('gallery.subtitle')}
             </p>
             <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-              Gallery
+              {t('gallery.title')}
             </h2>
             <div className="animate-on-scroll opacity-0 animation-delay-200 mt-8 mx-auto w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
           </div>
@@ -50,7 +52,7 @@ export function Gallery() {
               <button
                 key={image.src}
                 onClick={() => setSelectedImage(image.src)}
-                className={`animate-on-scroll opacity-0 animation-delay-${(index % 3 + 1) * 100} relative aspect-square overflow-hidden rounded-2xl group cursor-pointer border border-border/50 hover:border-primary/30 transition-all duration-500`}
+                className={`animate-on-scroll opacity-0 animation-delay-${((index % 3) + 1) * 100} relative aspect-square overflow-hidden rounded-2xl group cursor-pointer border border-border/50 hover:border-primary/30 transition-all duration-500`}
               >
                 <Image
                   src={image.src}
@@ -61,7 +63,9 @@ export function Gallery() {
                 {/* Hover Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
-                  <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium">View</span>
+                  <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium">
+                    {t('gallery.view')}
+                  </span>
                 </div>
               </button>
             ))}
@@ -83,15 +87,10 @@ export function Gallery() {
             <X className="h-8 w-8" />
           </button>
           <div className="relative w-full max-w-5xl aspect-square m-6 rounded-2xl overflow-hidden shadow-2xl">
-            <Image
-              src={selectedImage}
-              alt="Gallery image"
-              fill
-              className="object-contain"
-            />
+            <Image src={selectedImage} alt="Gallery image" fill className="object-contain" />
           </div>
         </div>
       )}
     </>
-  )
+  );
 }

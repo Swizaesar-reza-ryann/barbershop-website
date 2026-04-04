@@ -1,33 +1,35 @@
-"use client"
+'use client';
 
-import { useEffect, useRef } from "react"
-import { Button } from "@/components/ui/button"
-import { MessageCircle } from "lucide-react"
-import { siteConfig } from "@/lib/site-config"
+import { useEffect, useRef } from 'react';
+import { Button } from '@/components/ui/button';
+import { MessageCircle } from 'lucide-react';
+import { siteConfig } from '@/lib/site-config';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function CTA() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("animate-fade-in-up")
+            entry.target.classList.add('animate-fade-in-up');
           }
-        })
+        });
       },
       { threshold: 0.1 }
-    )
+    );
 
-    const elements = sectionRef.current?.querySelectorAll(".animate-on-scroll")
-    elements?.forEach((el) => observer.observe(el))
+    const elements = sectionRef.current?.querySelectorAll('.animate-on-scroll');
+    elements?.forEach(el => observer.observe(el));
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
-  const whatsappMessage = encodeURIComponent(`Hi! I'd like to book an appointment at ${siteConfig.name}.`)
-  const whatsappUrl = `https://wa.me/${siteConfig.phoneRaw}?text=${whatsappMessage}`
+  const whatsappMessage = encodeURIComponent(`${t('cta.whatsappMessage')} ${siteConfig.name}.`);
+  const whatsappUrl = `https://wa.me/${siteConfig.phoneRaw}?text=${whatsappMessage}`;
 
   return (
     <section ref={sectionRef} className="py-32 lg:py-40 relative overflow-hidden">
@@ -35,21 +37,21 @@ export function CTA() {
       <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-background" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-      
+
       {/* Decorative Lines */}
       <div className="absolute top-1/2 left-0 w-1/4 h-px bg-gradient-to-r from-transparent to-primary/20 hidden lg:block" />
       <div className="absolute top-1/2 right-0 w-1/4 h-px bg-gradient-to-l from-transparent to-primary/20 hidden lg:block" />
-      
+
       <div className="container mx-auto px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <p className="animate-on-scroll opacity-0 text-primary uppercase tracking-[0.4em] text-xs mb-6 font-medium">
-            Ready for a Fresh Look?
+            {t('cta.subtitle')}
           </p>
-          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-8 tracking-tight text-balance">
-            Book Your Slot Now
+          <h2 className="animate-on-scroll opacity-0 animation-delay-100 font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-8 tracking-tight text-balance">
+            {t('cta.title')}
           </h2>
           <p className="animate-on-scroll opacity-0 animation-delay-200 text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed">
-            Skip the wait. Reserve your premium grooming experience via WhatsApp.
+            {t('cta.description')}
           </p>
           <Button
             asChild
@@ -58,11 +60,11 @@ export function CTA() {
           >
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-6 w-6" />
-              Book via WhatsApp
+              {t('cta.bookNow')}
             </a>
           </Button>
         </div>
       </div>
     </section>
-  )
+  );
 }

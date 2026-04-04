@@ -23,9 +23,9 @@ export const siteConfig = {
 
   // Business Hours
   hours: [
-    { days: 'Monday - Friday', time: '9:00 AM - 8:00 PM' },
-    { days: 'Saturday', time: '9:00 AM - 6:00 PM' },
-    { days: 'Sunday', time: '10:00 AM - 5:00 PM' },
+    { days: 'mondayFriday', time: '9:00 AM - 8:00 PM' },
+    { days: 'saturday', time: '9:00 AM - 6:00 PM' },
+    { days: 'sunday', time: '10:00 AM - 5:00 PM' },
   ],
 
   // Social Links
@@ -47,6 +47,7 @@ export const siteConfig = {
   services: [
     {
       id: 'haircut',
+      key: 'haircut',
       icon: 'Scissors',
       title: 'Haircut',
       description:
@@ -56,15 +57,17 @@ export const siteConfig = {
     },
     {
       id: 'beard-trim',
+      key: 'beardTrim',
       icon: 'Sparkles',
       title: 'Beard Trim',
       description:
-        'Expert beard shaping and grooming. Hot towel treatment included for the perfect finish.',
+        'Expert beard shaping and grooming. Hot towel treatment included for perfect finish.',
       price: '$25',
       priceValue: 25,
     },
     {
       id: 'hair-coloring',
+      key: 'styling',
       icon: 'Palette',
       title: 'Hair Coloring',
       description: 'Professional color services from subtle highlights to bold transformations.',
@@ -73,6 +76,7 @@ export const siteConfig = {
     },
     {
       id: 'kids-cut',
+      key: 'kidsCut',
       icon: 'Baby',
       title: 'Kids Cut',
       description: 'Gentle, patient service for our youngest clients. Fun experience guaranteed.',
@@ -81,6 +85,7 @@ export const siteConfig = {
     },
     {
       id: 'haircut-beard',
+      key: 'haircutBeard',
       icon: 'Scissors',
       title: 'Haircut + Beard Trim',
       description: 'Complete grooming package with precision haircut and expert beard styling.',
