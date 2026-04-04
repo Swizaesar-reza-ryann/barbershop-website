@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Scissors, MessageCircle, Calendar, Clock, User, Phone } from 'lucide-react';
+import { Calendar, Clock, User, Phone, MessageCircle, Scissors } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,19 +14,89 @@ import {
 } from '@/components/ui/select';
 import { siteConfig } from '@/lib/site-config';
 import { useTranslation } from '@/hooks/useTranslation';
+import { SlotPicker, TimeSlot } from '@/components/SlotPicker';
 
 export function BookingForm() {
+  // Get today's date for default value
+  const today = new Date();
+  const todayString = today.toISOString().split('T')[0];
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     service: '',
-    date: '',
+    date: todayString, // Default to today
     time: '',
   });
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState<TimeSlot | null>(null);
   const { t, formatPrice } = useTranslation();
+
+  const handleSlotSelect = (slot: TimeSlot) => {
+    setSelectedTimeSlot(slot);
+    setFormData({ ...formData, time: slot.time });
+  };
+
+  const validateTimeSlot = (slot: TimeSlot): boolean => {
+    // Check if slot is within business hours (9 AM - 8 PM)
+    const [hours, minutes] = slot.time.split(':').map(Number);
+    const hourIn24 = hours;
+
+    // Business hours: 9:00 AM to 8:00 PM (21:00)
+    if (hourIn24 < 9 || hourIn24 >= 21) {
+      return false;
+    }
+
+    // Check if slot is on a 30-minute interval
+    if (minutes !== 0 && minutes !== 30) {
+      return false;
+    }
+
+    return true;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Name validation
+    if (!formData.name || formData.name.trim().length < 2) {
+      alert(t('booking.invalidName') || 'Please enter a valid name (at least 2 characters)');
+      return;
+    }
+
+    // Phone validation
+    const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+    if (
+      !formData.phone ||
+      !phoneRegex.test(formData.phone) ||
+      formData.phone.replace(/\D/g, '').length < 10
+    ) {
+      alert(t('booking.invalidPhone') || 'Please enter a valid phone number (at least 10 digits)');
+      return;
+    }
+
+    // Service validation
+    if (!formData.service) {
+      alert(t('booking.selectService') || 'Please select a service');
+      return;
+    }
+
+    // Date validation
+    if (!formData.date) {
+      alert(t('booking.selectDate') || 'Please select a date');
+      return;
+    }
+
+    // Time slot validation
+    if (!selectedTimeSlot) {
+      alert(t('booking.selectTimeSlot'));
+      return;
+    }
+
+    // Time validation
+    if (!validateTimeSlot(selectedTimeSlot)) {
+      alert(t('booking.invalidTimeSlot') || 'Selected time slot is not valid');
+      return;
+    }
 
     const selectedService = siteConfig.services.find(s => s.id === formData.service);
     const serviceName = selectedService?.title || formData.service;
@@ -45,7 +115,7 @@ export function BookingForm() {
 ${t('booking.nameLabel')}: ${formData.name}
 ${t('booking.serviceLabel')}: ${serviceName}
 ${t('booking.dateLabel')}: ${formattedDate}
-${t('booking.timeLabel')}: ${formData.time}`;
+${t('booking.timeLabel')}: ${selectedTimeSlot.time}`;
 
     const whatsappUrl = `https://wa.me/${siteConfig.phoneRaw}?text=${encodeURIComponent(message)}`;
 
@@ -54,10 +124,10 @@ ${t('booking.timeLabel')}: ${formData.time}`;
   };
 
   const isFormValid =
-    formData.name && formData.phone && formData.service && formData.date && formData.time;
+    formData.name && formData.phone && formData.service && formData.date && selectedTimeSlot;
 
-  // Get minimum date (today)
-  const today = new Date().toISOString().split('T')[0];
+  // Get maximum date (3 months from now)
+  const maxDate = new Date(today.getTime() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]; // 3 months from now
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -124,38 +194,32 @@ ${t('booking.timeLabel')}: ${formData.time}`;
           <Calendar className="h-4 w-4 text-primary" />
           {t('booking.date')}
         </Label>
-        <Input
-          id="date"
-          type="date"
-          min={today}
-          value={formData.date}
-          onChange={e => setFormData({ ...formData, date: e.target.value })}
-          required
-          className="bg-card border-border focus:border-primary h-12"
-        />
+        <div className="relative">
+          <Input
+            id="date"
+            type="date"
+            min={todayString}
+            max={maxDate}
+            value={formData.date}
+            onChange={e => setFormData({ ...formData, date: e.target.value })}
+            required
+            placeholder={t('booking.datePlaceholder') || 'Select a date'}
+            className="bg-card border-border focus:border-primary h-12 pl-10"
+          />
+          <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {t('booking.dateNote') || 'Bookings available for today up to 3 months ahead'}
+        </p>
       </div>
 
-      {/* Time */}
+      {/* Time Slot Picker */}
       <div className="space-y-2">
-        <Label htmlFor="time" className="flex items-center gap-2">
+        <Label className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-primary" />
           {t('booking.time')}
         </Label>
-        <Select
-          value={formData.time}
-          onValueChange={value => setFormData({ ...formData, time: value })}
-        >
-          <SelectTrigger className="bg-card border-border focus:border-primary h-12">
-            <SelectValue placeholder={t('booking.selectTime')} />
-          </SelectTrigger>
-          <SelectContent>
-            {siteConfig.timeSlots.map(time => (
-              <SelectItem key={time} value={time}>
-                {time}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <SlotPicker selectedDate={formData.date} onSlotSelect={handleSlotSelect} className="mt-4" />
       </div>
 
       {/* Submit */}
