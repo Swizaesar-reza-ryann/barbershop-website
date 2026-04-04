@@ -319,3 +319,35 @@ input[type='date']::-webkit-datetime-edit-day-field {
   color: var(--foreground);
   background-color: transparent;
 }
+
+/* Notification Animation */
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-in.slide-in-from-right {
+  animation: slide-in-from-right 0.3s ease-out;
+}
+
+/* Modal Animation */
+@keyframes zoom-in-95 {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-in.zoom-in-95 {
+  animation: zoom-in-95 0.2s ease-out;
+}
